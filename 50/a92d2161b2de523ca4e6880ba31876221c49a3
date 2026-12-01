@@ -1,0 +1,259 @@
+VoxtAndroid/src/main/java/dev/voxt/android/core/Contracts.kt
+  s_af6c51381832dd::t_4a114cbb6f1efa 1-93
+VoxtAndroid/src/test/java/dev/voxt/android/history/HistoryRepositoryTest.kt
+  s_26a504ff65e12d::t_3daf1c28f7f9fc 1-47
+VoxtAndroid/src/test/java/dev/voxt/android/dictionary/DictionaryTransferTest.kt
+  s_26a504ff65e12d::t_3daf1c28f7f9fc 1-51
+VoxtAndroid/src/test/java/dev/voxt/android/history/HistoryExporterTest.kt
+  s_26a504ff65e12d::t_3daf1c28f7f9fc 1-42
+VoxtAndroid/src/main/java/dev/voxt/android/ime/FieldGuard.kt
+  s_585a6947fc8ba1::t_61598bf09025f1 26-30
+  s_585a6947fc8ba1::t_fc182ba9163237 1-25,31
+VoxtAndroid/src/main/java/dev/voxt/android/dictionary/DictionaryTransfer.kt
+  s_26a504ff65e12d::t_527bb9e0845639 1-116
+VoxtAndroid/src/main/java/dev/voxt/android/llm/AiWorkflowOrchestrator.kt
+  s_26a504ff65e12d::t_c67efea9d6c045 1-67
+VoxtAndroid/settings.gradle
+  s_af6c51381832dd::t_a2e250afafc4cb 2-6
+VoxtAndroid/src/main/java/dev/voxt/android/ime/ImeSessionController.kt
+  s_585a6947fc8ba1::t_61598bf09025f1 7
+  s_585a6947fc8ba1::t_e52a3c4db29622 34
+  s_585a6947fc8ba1::t_fc182ba9163237 1-6,8-22,24-33,35-67,69-72,74-82,84-94,96-105,107-133,135-151,153-154,160-161
+  s_585a6947fc8ba1::t_cbfa7178fd73fe 23,68,73,83,95,106,134,152,155-159
+VoxtAndroid/src/main/java/dev/voxt/android/asr/StreamingAsrController.kt
+  s_585a6947fc8ba1::t_cbfa7178fd73fe 119,176-180,182-184
+  s_585a6947fc8ba1::t_82589279abc3a5 5,7,9,29,39,95-100,102-105,108-118,120,181,185
+  s_585a6947fc8ba1::t_635a22439169ac 1-4,6,8,10-28,30-38,40-94,101,106-107,121-175,186-238
+  s_75710944a40e25::t_c324eec7007b45 239
+VoxtAndroid/src/test/java/dev/voxt/android/asr/StreamingTranscriptTest.kt
+  s_585a6947fc8ba1::t_94b9b79af89c14 1-67
+VoxtAndroid/src/test/java/dev/voxt/android/dictionary/SqliteDictionaryRepositoryTest.kt
+  s_26a504ff65e12d::t_3daf1c28f7f9fc 1-41
+VoxtAndroid/src/main/java/dev/voxt/android/llm/ApiKeyStore.kt
+  s_26a504ff65e12d::t_4402d1ccc9776d 1-85
+VoxtAndroid/docs/behavior.md
+  s_af6c51381832dd::t_f76a0b7d3cb73e 1-53
+VoxtAndroid/src/main/java/dev/voxt/android/dictionary/DictionaryEntry.kt
+  s_26a504ff65e12d::t_527bb9e0845639 1-15
+VoxtAndroid/src/test/java/dev/voxt/android/llm/OpenAiCompatibleClientTest.kt
+  s_26a504ff65e12d::t_6cfaf22b68b1c2 4-9,67-91
+  s_26a504ff65e12d::t_37d79367d2f600 1-3,10-66,92-106,108-159
+  s_26a504ff65e12d::t_5f6e70c65219dd 107
+VoxtAndroid/src/main/java/dev/voxt/android/core/SessionStateMachine.kt
+  s_af6c51381832dd::t_4a114cbb6f1efa 1-36,41-43,49-105,110-116
+  s_af6c51381832dd::t_c3508149708161 37-40,44-48
+  s_af6c51381832dd::t_a2e250afafc4cb 106-109
+.github/workflows/voxt-android.yml
+  s_af6c51381832dd::t_c3508149708161 1-62
+VoxtAndroid/src/main/java/dev/voxt/android/llm/LlmModels.kt
+  s_26a504ff65e12d::t_4402d1ccc9776d 1-113
+VoxtAndroid/src/main/java/dev/voxt/android/core/SessionModels.kt
+  s_af6c51381832dd::t_c3508149708161 58
+  s_af6c51381832dd::t_4a114cbb6f1efa 1-57,59-79
+VoxtAndroid/src/main/java/dev/voxt/android/asr/SherpaStreamingDecoder.kt
+  s_585a6947fc8ba1::t_635a22439169ac 1-17
+VoxtAndroid/src/main/res/values/strings.xml
+  s_585a6947fc8ba1::t_e52a3c4db29622 18-34
+  s_8c0854e01a4a99::t_f4f7c9f4c3c93a 35-51
+VoxtAndroid/src/main/java/dev/voxt/android/ime/AudioLevelWaveformView.kt
+  s_585a6947fc8ba1::t_a3912d499d7996 1-49
+VoxtAndroid/src/main/java/dev/voxt/android/llm/PromptComposer.kt
+  s_26a504ff65e12d::t_4402d1ccc9776d 1-51
+VoxtAndroid/src/main/java/dev/voxt/android/history/HistoryExporter.kt
+  s_26a504ff65e12d::t_59abe7cebc42a4 1-50
+VoxtAndroid/src/main/java/dev/voxt/android/history/HistoryRepository.kt
+  s_26a504ff65e12d::t_59abe7cebc42a4 1-48
+VoxtAndroid/build.gradle
+  s_af6c51381832dd::t_d6797d83d19d3e 67-68
+  s_af6c51381832dd::t_c3508149708161 21-44,50-66,71-76,82
+  s_af6c51381832dd::t_206c2084eafb86 83-90
+  s_af6c51381832dd::t_a2e250afafc4cb 2-4
+  s_af6c51381832dd::t_6bd000b2aa3017 91-92
+VoxtAndroid/src/test/java/dev/voxt/android/core/SessionStateMachineTest.kt
+  s_af6c51381832dd::t_206c2084eafb86 1-279
+VoxtAndroid/src/test/java/dev/voxt/android/ime/ImeSessionControllerTest.kt
+  s_585a6947fc8ba1::t_94b9b79af89c14 1-107,124-137
+  s_585a6947fc8ba1::t_cbfa7178fd73fe 108-123
+VoxtAndroid/docs/architecture.md
+  s_af6c51381832dd::t_f76a0b7d3cb73e 1-105
+VoxtAndroid/src/main/java/dev/voxt/android/llm/OpenAiCompatibleClient.kt
+  s_26a504ff65e12d::t_5f6e70c65219dd 167,217-219
+  s_26a504ff65e12d::t_171c4622599ef7 102-104
+  s_26a504ff65e12d::t_74d40ea50941e2 145
+  s_26a504ff65e12d::t_af0efb5bc1fd55 1-101,105-144,146-166,168-216,220-245
+VoxtAndroid/src/main/java/dev/voxt/android/ime/ImeAudioFocus.kt
+  s_585a6947fc8ba1::t_82589279abc3a5 1-18,20-22,31-38,44-48,51-54
+  s_585a6947fc8ba1::t_d4bd224f45c7d3 19,23-30,39-43,49-50
+VoxtAndroid/src/main/java/dev/voxt/android/dictionary/SqliteDictionaryRepository.kt
+  s_26a504ff65e12d::t_527bb9e0845639 1-74
+VoxtAndroid/src/main/java/dev/voxt/android/history/HistoryRecord.kt
+  s_26a504ff65e12d::t_59abe7cebc42a4 1-77
+VoxtAndroid/src/main/java/dev/voxt/android/asr/RecognizerManager.kt
+  s_585a6947fc8ba1::t_fc182ba9163237 1-14,19-48,56,58-101
+  s_585a6947fc8ba1::t_16b8953c211bd5 15-18,50,52-53,55
+  s_585a6947fc8ba1::t_cbfa7178fd73fe 49,51,54,57
+  s_75710944a40e25::t_3e1e109ed22f24 102-147
+VoxtAndroid/src/main/java/dev/voxt/android/history/SqliteHistoryRepository.kt
+  s_26a504ff65e12d::t_c67efea9d6c045 1-146
+VoxtAndroid/src/test/java/dev/voxt/android/ime/FieldGuardTest.kt
+  s_585a6947fc8ba1::t_94b9b79af89c14 1-35,40-41
+  s_585a6947fc8ba1::t_61598bf09025f1 36-39
+VoxtAndroid/src/test/java/dev/voxt/android/llm/AiWorkflowOrchestratorTest.kt
+  s_26a504ff65e12d::t_37d79367d2f600 1-92
+VoxtAndroid/src/test/java/dev/voxt/android/history/SqliteHistoryRepositoryTest.kt
+  s_26a504ff65e12d::t_3daf1c28f7f9fc 1-89
+VoxtAndroid/src/main/java/dev/voxt/android/asr/StreamingTranscript.kt
+  s_585a6947fc8ba1::t_635a22439169ac 1-87
+VoxtAndroid/src/main/java/dev/voxt/android/dictionary/DictionaryRepository.kt
+  s_26a504ff65e12d::t_527bb9e0845639 1-37
+VoxtAndroid/src/main/java/dev/voxt/android/ime/ImePreferences.kt
+  s_585a6947fc8ba1::t_fc182ba9163237 1-21
+VoxtAndroid/src/main/res/values-zh-rCN/strings.xml
+  s_585a6947fc8ba1::t_e52a3c4db29622 18-34
+  s_8c0854e01a4a99::t_cde096c52865de 35-51
+VoxtAndroid/src/main/java/dev/voxt/android/DictationService.java
+  s_585a6947fc8ba1::t_82589279abc3a5 4-5,8-11,13,16-18,20-21,26,28,30-47,51,53-94,96-97,100-118,122,125,127-172,174-177,179-182,184,186-233,242-251,253-256,258-261,265-294,297-359,362-365,367-380,385-386,392-396,399,405-412,415-420,424-432,434-438,442-450,452-454,456,458-462,464,466-467
+  s_585a6947fc8ba1::t_61598bf09025f1 234-235,237,241
+  s_585a6947fc8ba1::t_e52a3c4db29622 390-391,400,404
+  s_8c0854e01a4a99::t_43a83cc434d880 238,240,451,455,457,463,465,468-470,472-500,502-512,514-516,518-555,557-665,667-679,682-788
+VoxtAndroid/src/test/java/dev/voxt/android/asr/OfflineAsrRegressionTest.kt
+  s_585a6947fc8ba1::t_16b8953c211bd5 1-124
+VoxtAndroid/src/test/java/dev/voxt/android/llm/PromptComposerTest.kt
+  s_26a504ff65e12d::t_37d79367d2f600 1-72
+VoxtAndroid/docs/m4-runtime-validation.md
+  s_75710944a40e25::t_581b301d4699d0 1-31
+VoxtAndroid/docs/manual-test.md
+  s_af6c51381832dd::t_0f3ac16a9a6f79 1-168
+VoxtAndroid/prepare.sh
+  s_75710944a40e25::t_5edfd291078e24 23-37
+VoxtAndroid/scripts/static_audit.py
+  s_75710944a40e25::t_6b92f9d1320bcd 1-115
+VoxtAndroid/src/main/AndroidManifest.xml
+  s_75710944a40e25::t_97ebe341df63e9 3,5-7,9,11,17
+VoxtAndroid/src/main/java/dev/voxt/android/Recording.java
+  s_585a6947fc8ba1::t_5e47a805cd3282 3-4,6
+VoxtAndroid/src/main/java/dev/voxt/android/VoxtApplication.kt
+  s_75710944a40e25::t_b8bff058167e98 1-19
+VoxtAndroid/src/main/java/dev/voxt/android/app/AppPreferences.kt
+  s_75710944a40e25::t_b4f2b9429fdc3c 1-22
+VoxtAndroid/src/main/java/dev/voxt/android/app/ImeAiPipeline.kt
+  s_75710944a40e25::t_e4f39b54e03ddf 1-101
+VoxtAndroid/src/main/java/dev/voxt/android/app/LlmSettingsStore.kt
+  s_75710944a40e25::t_579267385be2f2 1-44
+VoxtAndroid/src/main/java/dev/voxt/android/app/ResultCardDelivery.kt
+  s_75710944a40e25::t_07c18e1e49cbdd 1-31
+VoxtAndroid/src/main/java/dev/voxt/android/app/VoxtAppContainer.kt
+  s_75710944a40e25::t_1a98bf77b8a9d2 1-76
+VoxtAndroid/src/main/java/dev/voxt/android/app/VoxtAppUiBinding.kt
+  s_75710944a40e25::t_170ba3345fcc7a 1-235
+VoxtAndroid/src/main/java/dev/voxt/android/diagnostics/DiagnosticExporter.kt
+  s_1c2c46b2d89811::t_afbcf71ac9486f 1-52
+VoxtAndroid/src/main/java/dev/voxt/android/diagnostics/DiagnosticRedactor.kt
+  s_75710944a40e25::t_3920376faa7fb9 1-29
+VoxtAndroid/src/main/java/dev/voxt/android/models/ModelCatalog.kt
+  s_1c2c46b2d89811::t_c2633ab368e15c 1-39
+VoxtAndroid/src/main/java/dev/voxt/android/models/ModelChecksumVerifier.kt
+  s_1c2c46b2d89811::t_06a1bc0677fe65 1-28
+VoxtAndroid/src/main/java/dev/voxt/android/models/ModelManager.kt
+  s_1c2c46b2d89811::t_bb579e11be9f7c 1-264
+VoxtAndroid/src/main/java/dev/voxt/android/models/ModelSpec.kt
+  s_1c2c46b2d89811::t_01eeaaa0c73032 1-42
+VoxtAndroid/src/main/java/dev/voxt/android/ui/AiServiceScreen.kt
+  s_8c0854e01a4a99::t_8f7264bb445790 1-68
+VoxtAndroid/src/main/java/dev/voxt/android/ui/DictionaryScreen.kt
+  s_8c0854e01a4a99::t_d5287284d11de3 1-92
+VoxtAndroid/src/main/java/dev/voxt/android/ui/HistoryScreen.kt
+  s_8c0854e01a4a99::t_58790557116e20 1-85
+VoxtAndroid/src/main/java/dev/voxt/android/ui/HomeScreen.kt
+  s_8c0854e01a4a99::t_c9b03fb42318c4 1-113
+VoxtAndroid/src/main/java/dev/voxt/android/ui/ModelsScreen.kt
+  s_8c0854e01a4a99::t_12c319b5ac6165 1-73
+VoxtAndroid/src/main/java/dev/voxt/android/ui/OnboardingState.kt
+  s_585a6947fc8ba1::t_70d9967a68ac82 1-73
+VoxtAndroid/src/main/java/dev/voxt/android/ui/ScreenComponents.kt
+  s_8c0854e01a4a99::t_48596a99745aa8 1-91
+VoxtAndroid/src/main/java/dev/voxt/android/ui/SettingsScreen.kt
+  s_8c0854e01a4a99::t_150d6167610953 1-70
+VoxtAndroid/src/main/java/dev/voxt/android/ui/VoxtMainActivity.kt
+  s_75710944a40e25::t_33c57ebc791c62 1-185
+VoxtAndroid/src/main/java/dev/voxt/android/ui/VoxtNavShell.kt
+  s_8c0854e01a4a99::t_16cec9138544c7 1-165
+VoxtAndroid/src/main/java/dev/voxt/android/ui/VoxtTheme.kt
+  s_8c0854e01a4a99::t_7232acc80bc473 1-88
+VoxtAndroid/src/main/java/dev/voxt/android/ui/VoxtUiState.kt
+  s_75710944a40e25::t_ae99abd1d1415e 1-89
+VoxtAndroid/src/main/res/values-night/colors.xml
+  s_8c0854e01a4a99::t_cc48e80394c2c5 1-20
+VoxtAndroid/src/main/res/values/colors.xml
+  s_8c0854e01a4a99::t_7bc6ed3a19761f 1-20
+VoxtAndroid/src/test/java/dev/voxt/android/app/ImeAiPipelineTest.kt
+  s_75710944a40e25::t_adfbffd57a0dd3 1-129
+VoxtAndroid/src/test/java/dev/voxt/android/app/RecognizerCoordinationTest.kt
+  s_75710944a40e25::t_9fbc964fc46a6a 1-42
+VoxtAndroid/src/test/java/dev/voxt/android/app/VoxtAppUiBindingTest.kt
+  s_75710944a40e25::t_062c11ba3bd55f 1-198
+VoxtAndroid/src/test/java/dev/voxt/android/diagnostics/DiagnosticRedactorTest.kt
+  s_1c2c46b2d89811::t_c6d6aa433aaffa 1-43
+VoxtAndroid/src/test/java/dev/voxt/android/models/ModelChecksumVerifierTest.kt
+  s_1c2c46b2d89811::t_5fae1ede5de1be 1-29
+VoxtAndroid/src/test/java/dev/voxt/android/models/ModelManagerTest.kt
+  s_1c2c46b2d89811::t_8817c8566f88c1 1-184
+VoxtAndroid/src/test/java/dev/voxt/android/ui/VoxtTokensTest.kt
+  s_8c0854e01a4a99::t_b2ba914b833311 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50a92d2161b2de523ca4e6880ba31876221c49a3",
+  "prompts": {},
+  "sessions": {
+    "s_1c2c46b2d89811": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23087-0305-75a3-ba09-dacb3db4d61c",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_26a504ff65e12d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23086-f6c4-71d1-9174-70b952e4e4d2",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_585a6947fc8ba1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23086-ed5d-7890-b4b9-52b11a4cf91d",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_75710944a40e25": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a230a5-5005-7a93-87cc-14586073540f",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_8c0854e01a4a99": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a230c1-e848-7d72-ad39-5c239da00ebb",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_af6c51381832dd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23086-ec41-7241-8cd1-7542bfe6ddaa",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
