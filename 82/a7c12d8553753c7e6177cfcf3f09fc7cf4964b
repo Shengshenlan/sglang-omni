@@ -1,0 +1,43 @@
+VoxtAndroid/.gitignore
+  s_fbc032c84df93e::t_a6e634058062bd 1-5
+VoxtAndroid/NOTICE
+  s_fbc032c84df93e::t_1550b7c1870f82 1-7
+VoxtAndroid/README.md
+  s_fbc032c84df93e::t_84cbd277bd01c2 1-17
+VoxtAndroid/build.gradle
+  s_fbc032c84df93e::t_df52575395552d 1-35
+VoxtAndroid/prepare.sh
+  s_fbc032c84df93e::t_08c40d0afc4424 1-22
+VoxtAndroid/settings.gradle
+  s_fbc032c84df93e::t_32fb49a4c6b4e3 1-14
+VoxtAndroid/src/main/AndroidManifest.xml
+  s_fbc032c84df93e::t_82ca80665f13d8 1-22
+VoxtAndroid/src/main/java/dev/voxt/android/DictationService.java
+  s_fbc032c84df93e::t_b10158f46930c4 1-174
+VoxtAndroid/src/main/java/dev/voxt/android/Recording.java
+  s_fbc032c84df93e::t_32ffae414b39e3 1-91
+VoxtAndroid/src/main/java/dev/voxt/android/SetupActivity.java
+  s_fbc032c84df93e::t_db98436093726f 1-56
+VoxtAndroid/src/main/res/values-zh-rCN/strings.xml
+  s_fbc032c84df93e::t_884ab9f672f9cc 1-18
+VoxtAndroid/src/main/res/values/strings.xml
+  s_fbc032c84df93e::t_bf7536eb6ffc90 1-18
+VoxtAndroid/src/main/res/xml/input_method.xml
+  s_fbc032c84df93e::t_bce160f254d6c7 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82a7c12d8553753c7e6177cfcf3f09fc7cf4964b",
+  "prompts": {},
+  "sessions": {
+    "s_fbc032c84df93e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23048-ba86-7d52-918d-e9a9146b3d03",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
