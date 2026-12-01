@@ -1,0 +1,7 @@
+Voxt for Android uses sherpa-onnx v2.0.3, licensed under Apache License 2.0.
+https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.3/LICENSE
+
+It uses the sherpa-onnx streaming Zipformer small CTC Mandarin INT8 model
+released on 2025-04-01, derived from Apache-2.0 Icefall weights.
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
+https://huggingface.co/csukuangfj/icefall-streaming-zipformer-small-ctc-zh-2025-04-01

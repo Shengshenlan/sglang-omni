@@ -1,0 +1,5 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="dev.voxt.android.SetupActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype android:languageTag="zh-CN" android:imeSubtypeMode="voice" />
+</input-method>

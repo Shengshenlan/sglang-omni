@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Voxt</string>
+    <string name="allow_mic">授权麦克风</string>
+    <string name="enable_ime">在系统设置中启用 Voxt</string>
+    <string name="pick_ime">选择键盘</string>
+    <string name="try_here">在这里试用语音输入</string>
+    <string name="start">开始录音</string>
+    <string name="stop">结束录音</string>
+    <string name="insert">插入文字</string>
+    <string name="previous">切换键盘</string>
+    <string name="ready">离线普通话转写</string>
+    <string name="listening">正在录音…</string>
+    <string name="decoding">正在转写…</string>
+    <string name="empty">未检测到语音，请重试。</string>
+    <string name="failed">转写失败，请重试。</string>
+    <string name="insert_failed">无法将文字插入当前输入框。</string>
+    <string name="protected_field">密码输入框已禁用语音输入。</string>
+</resources>

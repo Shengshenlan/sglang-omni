@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Voxt</string>
+    <string name="allow_mic">Allow microphone</string>
+    <string name="enable_ime">Enable Voxt in system settings</string>
+    <string name="pick_ime">Choose keyboard</string>
+    <string name="try_here">Try dictation here</string>
+    <string name="start">Record</string>
+    <string name="stop">Stop</string>
+    <string name="insert">Insert</string>
+    <string name="previous">Switch keyboard</string>
+    <string name="ready">Offline Mandarin dictation</string>
+    <string name="listening">Listening…</string>
+    <string name="decoding">Transcribing…</string>
+    <string name="empty">No speech detected. Try again.</string>
+    <string name="failed">Dictation failed. Try again.</string>
+    <string name="insert_failed">Could not insert into this field.</string>
+    <string name="protected_field">Dictation is disabled in password fields.</string>
+</resources>
