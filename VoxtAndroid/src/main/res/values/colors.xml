@@ -1,0 +1,20 @@
+<resources>
+    <color name="ime_background">#FFFFFF</color>
+    <color name="ime_key_background">#F7F7F7</color>
+    <color name="ime_hover">#F2F2F2</color>
+    <color name="ime_pressed">#EBEBEB</color>
+    <color name="ime_line">#EBEBEB</color>
+    <color name="ime_text">#111111</color>
+    <color name="ime_secondary_text">#6E6E6E</color>
+    <color name="ime_disabled_text">#A3A3A3</color>
+    <color name="ime_ink">#111111</color>
+    <color name="ime_on_ink">#FFFFFF</color>
+    <color name="ime_accent">#0D9384</color>
+    <color name="ime_accent_ink">#0B786C</color>
+    <color name="ime_record">#EB5230</color>
+    <color name="ime_overlay_face">#16161A</color>
+    <color name="ime_overlay_card">#242429</color>
+    <color name="ime_overlay_line">#1FFFFFFF</color>
+    <color name="ime_overlay_text">#F2F2F2</color>
+    <color name="ime_on_record">#FFFFFF</color>
+</resources>

@@ -20,3 +20,18 @@ if [[ ! -s src/main/assets/model/model.int8.onnx || ! -s src/main/assets/model/t
     tar -xjf "$workspace/model.tar.bz2" -C "$workspace"
     install -m 644 "$workspace/$model/model.int8.onnx" "$workspace/$model/tokens.txt" src/main/assets/model/
 fi
+
+# Verify existing artifacts as well as fresh downloads before any build can reuse them.
+verify_sha256() {
+    local artifact_path="$1"
+    local expected_sha256="$2"
+    local actual_sha256
+    actual_sha256=$(shasum -a 256 "$artifact_path" | cut -d ' ' -f 1)
+    if [[ "$actual_sha256" != "$expected_sha256" ]]; then
+        echo "Checksum mismatch: $artifact_path" >&2
+        return 1
+    fi
+}
+verify_sha256 libs/sherpa-onnx.aar 4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50
+verify_sha256 src/main/assets/model/model.int8.onnx 68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a
+verify_sha256 src/main/assets/model/tokens.txt 6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd
