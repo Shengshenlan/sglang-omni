@@ -10,6 +10,7 @@ import time
 import wave
 from array import array
 from pathlib import Path
+from typing import Literal
 
 import httpx
 from gateway.config import settings
@@ -26,6 +27,7 @@ from gateway.session.options import (
 )
 from gateway.session.phrases import is_stop, only_vocabulary
 from gateway.session.progress import CurrentProgress
+from gateway.voice_hotkey import VoiceMode
 from playwright.async_api import Error as PlaywrightError
 
 MIC_RATE = 16000
@@ -50,6 +52,11 @@ VAD_EARLY_S = 0.25
 # An utterance that already leads with more carried audio than this carries only that on, without its own sound, so
 # steady noise cannot grow it without end and a long sentence is kept.
 MAX_CARRIED_BYTES = 12 * 16000 * 2
+MIN_TOGGLE_RECORDING_SECONDS = 0.1
+MIN_TOGGLE_RECORDING_BYTES = int(MIN_TOGGLE_RECORDING_SECONDS * MIC_RATE * 2)
+MAX_TOGGLE_RECORDING_SECONDS = 120.0
+MAX_TOGGLE_RECORDING_BYTES = int(MAX_TOGGLE_RECORDING_SECONDS * MIC_RATE * 2)
+TOGGLE_FLUSH_TIMEOUT_S = 0.15
 # Prefill the screen while the user speaks.
 LISTEN_PREFILL = os.environ.get("LISTEN_PREFILL") == "1"
 if LISTEN_PREFILL and LISTEN_AHEAD:
@@ -79,10 +86,136 @@ class Speech:
         self.speech_event.set()
         self.speech_event = asyncio.Event()
 
+    def sync_voice_hotkey(self) -> None:
+        if self.hotkey_listener is not None:
+            self.hotkey_listener.hotkey_enabled = self.voice_mode == "toggle"
+        else:
+            pass
+
+    def voice_mode_event(self) -> dict[str, object]:
+        return {
+            "type": "voice_mode",
+            "mode": self.voice_mode,
+            "hotkey": self.voice_hotkey,
+        }
+
+    async def set_voice_mode(self, mode: VoiceMode) -> None:
+        if mode not in ("vad", "toggle"):
+            return
+        else:
+            pass
+        changed = mode != self.voice_mode
+        self.voice_mode = mode
+        self.sync_voice_hotkey()
+        if changed:
+            self.start_toggle_on_mic_active = False
+            if self.toggle_recording or self.speech:
+                await self.discard_speech(is_recognizing_discarded=False)
+            else:
+                pass
+        else:
+            pass
+        await self.broadcast(self.voice_mode_event())
+
+    def schedule_voice_toggle(self) -> None:
+        if self.voice_mode != "toggle":
+            return
+        else:
+            asyncio.create_task(self.toggle_voice())
+
+    async def toggle_voice(
+        self,
+        recording: bool | None = None,
+        *,
+        refresh_target: bool = True,
+        flush_client: bool = True,
+    ) -> None:
+        async with self.toggle_lock:
+            if self.voice_mode != "toggle":
+                return
+            else:
+                pass
+            target = not self.toggle_recording if recording is None else recording
+            if target == self.toggle_recording:
+                return
+            elif target:
+                if DESKTOP and not self.mic_active:
+                    self.start_toggle_on_mic_active = True
+                    if not self.mic_pending:
+                        await self.handle_bar_command("toggle_mic")
+                    else:
+                        pass
+                    return
+                else:
+                    pass
+                await self.on_mic(
+                    b"", toggle_action="start", refresh_target=refresh_target
+                )
+            else:
+                if flush_client:
+                    await self.flush_client_mic()
+                else:
+                    pass
+                await self.on_mic(
+                    b"", toggle_action="end", refresh_target=refresh_target
+                )
+
+    async def flush_client_mic(self) -> None:
+        if not self.clients:
+            return
+        else:
+            pass
+        event = asyncio.Event()
+        self.toggle_flush_event = event
+        try:
+            await self.broadcast({"type": "mic_flush"})
+            await asyncio.wait_for(event.wait(), timeout=TOGGLE_FLUSH_TIMEOUT_S)
+        except TimeoutError:
+            pass
+        finally:
+            if self.toggle_flush_event is event:
+                self.toggle_flush_event = None
+            else:
+                pass
+
+    def refresh_toggle_target(self, *, allow_own_fallback: bool = True) -> None:
+        foreground = self.tabs.page.foreground()
+        if not foreground:
+            return
+        else:
+            pass
+        own_process_ids = {
+            process_id
+            for process_id in (
+                self.bar.process.pid if self.bar else None,
+                self.client_process_id,
+            )
+            if process_id is not None
+        }
+        owner_process_id = (
+            self.tabs.page.process_id(foreground) if own_process_ids else None
+        )
+        is_own = owner_process_id is not None and owner_process_id in own_process_ids
+        if not is_own or (allow_own_fallback and self.input_target is None):
+            self.input_target = foreground
+            self.input_focus = (
+                self.tabs.page.focus(self.input_target) if MACOS else None
+            )
+        else:
+            pass
+
     def drop_speech(self) -> None:
         """Forget an utterance that is cut off."""
         if len(self.speech) > NOISE_WINDOW_CHUNKS - NOISE_QUIETEST_CHUNKS:
             self.chunk_rms_levels.clear()
+        else:
+            pass
+        self.toggle_recording = False
+        self.toggle_speech_started = False
+        self.toggle_recorded_bytes = 0
+        self.toggle_voiced_bytes = 0
+        if self.toggle_flush_event is not None:
+            self.toggle_flush_event.set()
         else:
             pass
         self.speech.clear()
@@ -130,7 +263,7 @@ class Speech:
             self.executor.may_act.clear()
 
     def release(self) -> None:
-        if self.speech or self.pending:
+        if self.speech or self.toggle_recording or self.pending:
             return
         elif self.partials:
             # note (XinhhD): When speech ends without a route, a late partial "stop" could hold the task again.
@@ -264,7 +397,7 @@ class Speech:
 
     async def discard_speech(self, is_recognizing_discarded: bool) -> None:
         """Forgets what is being said, and, if asked, a finished utterance that has not become a request yet."""
-        had_speech = bool(self.speech)
+        had_speech = bool(self.speech) or self.toggle_recording
         self.drop_speech()
         self.preroll.clear()
         self.carried = self.pending_audio = b""
@@ -295,6 +428,7 @@ class Speech:
         """While the supervisor records for itself, the microphone may stay open, but nothing of it is heard."""
         self.microphone_held = held
         if held:
+            self.start_toggle_on_mic_active = False
             self.close_screen()
             for transcripts in (self.listen_ahead, self.partials):
                 if transcripts:
@@ -305,37 +439,106 @@ class Speech:
         else:
             pass
 
-    async def on_mic(self, pcm: bytes) -> None:
+    async def on_mic(
+        self,
+        pcm: bytes,
+        *,
+        toggle_action: Literal["start", "end"] | None = None,
+        refresh_target: bool = True,
+    ) -> None:
         if self.microphone_held:
             return
         seconds = len(pcm) / 2 / MIC_RATE
-        samples = array("h", pcm)
-        rms = (sum(sample * sample for sample in samples) / max(1, len(samples))) ** 0.5
-        self.quiet_s = 0.0 if rms >= VAD_RMS else self.quiet_s + seconds
-        if self.quiet_s >= VAD_SILENCE_S:
-            self.chunk_rms_levels.clear()
+        if pcm:
+            samples = array("h", pcm)
+            rms = (sum(sample * sample for sample in samples) / len(samples)) ** 0.5
         else:
-            self.chunk_rms_levels.append(rms)
-        if len(self.chunk_rms_levels) == NOISE_WINDOW_CHUNKS:
-            noise_rms = sorted(self.chunk_rms_levels)[NOISE_QUIETEST_CHUNKS - 1]
-            speech_to_noise_ratio = (
-                SPEECH_CONTINUE_TO_NOISE_RATIO
-                if self.speech
-                else SPEECH_START_TO_NOISE_RATIO
-            )
-            is_speech = rms >= max(VAD_RMS, speech_to_noise_ratio * noise_rms)
+            rms = 0.0
+        ending_toggle = False
+        if self.voice_mode == "toggle":
+            if toggle_action == "start":
+                self.toggle_recording = True
+                self.toggle_speech_started = False
+                self.toggle_recorded_bytes = 0
+                self.toggle_voiced_bytes = 0
+                self.preroll.clear()
+                is_speech = True
+            elif toggle_action == "end":
+                if not self.toggle_recording:
+                    return
+                else:
+                    pass
+                is_speech = False
+                ending_toggle = True
+            elif not self.toggle_recording:
+                return
+            else:
+                remaining_bytes = (
+                    MAX_TOGGLE_RECORDING_BYTES - self.toggle_recorded_bytes
+                )
+                if remaining_bytes <= 0:
+                    pcm = b""
+                    seconds = 0.0
+                    is_speech = False
+                    ending_toggle = True
+                else:
+                    if len(pcm) > remaining_bytes:
+                        pcm = pcm[:remaining_bytes]
+                        seconds = len(pcm) / 2 / MIC_RATE
+                    else:
+                        pass
+                    self.toggle_recorded_bytes += len(pcm)
+                    if rms >= VAD_RMS:
+                        self.toggle_voiced_bytes += len(pcm)
+                    else:
+                        pass
+                    is_speech = True
+                    ending_toggle = (
+                        self.toggle_recorded_bytes >= MAX_TOGGLE_RECORDING_BYTES
+                    )
+            if VAD_TRACE and pcm:
+                trace(f"rms {rms:.0f}")
+            else:
+                pass
         else:
-            is_speech = rms >= VAD_RMS
-        self.cancel_pending = self.cancel_pending and not is_speech
-        if VAD_TRACE:
-            trace(f"rms {rms:.0f}")
+            self.quiet_s = 0.0 if rms >= VAD_RMS else self.quiet_s + seconds
+            if self.quiet_s >= VAD_SILENCE_S:
+                self.chunk_rms_levels.clear()
+            else:
+                self.chunk_rms_levels.append(rms)
+            if len(self.chunk_rms_levels) == NOISE_WINDOW_CHUNKS:
+                noise_rms = sorted(self.chunk_rms_levels)[NOISE_QUIETEST_CHUNKS - 1]
+                speech_to_noise_ratio = (
+                    SPEECH_CONTINUE_TO_NOISE_RATIO
+                    if self.speech
+                    else SPEECH_START_TO_NOISE_RATIO
+                )
+                is_speech = rms >= max(VAD_RMS, speech_to_noise_ratio * noise_rms)
+            else:
+                is_speech = rms >= VAD_RMS
+            self.cancel_pending = self.cancel_pending and not is_speech
+            if VAD_TRACE:
+                trace(f"rms {rms:.0f}")
+            else:
+                pass
         if is_speech:
-            starting = not self.speech
+            starting = not self.speech and not (
+                self.voice_mode == "toggle" and self.toggle_speech_started
+            )
             if starting:
                 self.tts_barge_in_speech_seconds = 0.0
                 self.is_tts_interrupted_by_voice = False
                 interrupted_text = self.pending_text
+                previous_target, previous_focus = self.input_target, self.input_focus
                 self.hold()
+                if self.voice_mode == "toggle" and DESKTOP and not CLIENT:
+                    self.input_target, self.input_focus = (
+                        previous_target,
+                        previous_focus,
+                    )
+                    self.refresh_toggle_target(allow_own_fallback=False)
+                else:
+                    pass
                 self.hooks.on_speech_start()
                 question_id = self.current_question_id()
                 if self.carried and self.speech_question_id != question_id:
@@ -356,19 +559,26 @@ class Speech:
                 )
                 self.carried_bytes = len(self.carried)
                 self.carried = b""
+                if self.voice_mode == "toggle":
+                    self.toggle_speech_started = True
+                else:
+                    pass
                 self.start_connecting()
-            elif self.pending:
+            elif self.pending and self.voice_mode != "toggle":
                 # The user kept talking: what was computed from the partial utterance is discarded.
                 self.pending.cancel()
                 self.pending = None
-            self.speech.append(pcm)
+            if pcm:
+                self.speech.append(pcm)
+            else:
+                pass
             self.speech_generation += 1
             if self.screen and not self.screen_task:
                 self.screen_task = asyncio.create_task(self.prefill_screen(self.screen))
             self.silence_s = 0.0
             self.last_speech_end = None
             self.notify_speech_change()
-            if self.partials:
+            if self.partials and pcm:
                 if starting:
                     self.listen_ahead.reset()
                 self.partials.feed(self.speech, len(self.speech) * seconds)
@@ -384,7 +594,9 @@ class Speech:
                     if self.pending_request is not None:
                         event["request"] = self.pending_request
                     await self.broadcast(event)
-                    if not utterance or self.speech is not utterance:
+                    if self.speech is not utterance or (
+                        not self.toggle_recording and not utterance
+                    ):
                         return
                     else:
                         pass
@@ -409,7 +621,9 @@ class Speech:
                     interrupted = await self.tts.cancel(
                         "speech_started", stop_queued_audio=True
                     )
-                    if not utterance or self.speech is not utterance:
+                    if self.speech is not utterance or (
+                        not self.toggle_recording and not utterance
+                    ):
                         return
                     elif interrupted is None and TTS_BARGE_IN_MIN_SECONDS > 0:
                         self.is_tts_interrupted_by_voice = False
@@ -423,13 +637,65 @@ class Speech:
                 await self.broadcast({"type": "speech_started"})
             else:
                 pass
-        elif not self.speech:
-            self.preroll.append(pcm)
+        if self.front and pcm:
+            await self.front_send(
+                {
+                    "type": "input_audio_buffer.append",
+                    "audio": base64.b64encode(pcm).decode(),
+                    "sglang": {"seq": self.front_seq},
+                }
+            )
+            self.front_seq += 1
+            # A frame's t_ms is on the front session's timeline: only the audio it was sent counts.
+            self.mic_ms += seconds * 1000
         else:
-            self.tts_barge_in_speech_seconds = 0.0
-            self.speech.append(pcm)
-            self.silence_s += seconds
-            spoken_s = len(self.speech) * seconds - self.silence_s
+            pass
+
+        if not is_speech and not self.speech and not ending_toggle:
+            self.preroll.append(pcm)
+        elif not is_speech or ending_toggle:
+            if ending_toggle:
+                has_new_speech = (
+                    self.toggle_recorded_bytes >= MIN_TOGGLE_RECORDING_BYTES
+                    and self.toggle_voiced_bytes > 0
+                )
+                if not self.speech or (not has_new_speech and self.carried_bytes == 0):
+                    self.drop_speech()
+                    self.preroll.clear()
+                    self.carried = b""
+                    self.carried_bytes = 0
+                    self.silence_s = 0.0
+                    self.release()
+                    await self.broadcast({"type": "speech_stopped"})
+                    await self.broadcast(
+                        {"type": "ignored", "text": "", "reason": "no_speech"}
+                    )
+                    return
+                else:
+                    pass
+                has_pending_interaction = (
+                    self.pending_confirm is not None and not self.pending_confirm.done()
+                ) or self.pending_question is not None
+                if (
+                    DESKTOP
+                    and not CLIENT
+                    and refresh_target
+                    and not has_pending_interaction
+                ):
+                    self.refresh_toggle_target(allow_own_fallback=False)
+                else:
+                    pass
+                end_time = time.perf_counter()
+                is_early = True
+                is_final = True
+            else:
+                self.tts_barge_in_speech_seconds = 0.0
+                self.speech.append(pcm)
+                self.silence_s += seconds
+                spoken_s = len(self.speech) * seconds - self.silence_s
+                end_time = time.perf_counter() - self.silence_s
+                is_early = self.silence_s >= VAD_EARLY_S and spoken_s >= 0.1
+                is_final = self.silence_s >= VAD_SILENCE_S
             needs_local_asr = (
                 not (self.front_delegate_ready and self.front is not None)
                 or self.dictating
@@ -441,16 +707,11 @@ class Speech:
             # Note (Jiaxin Deng): a spoken "停" can be a single 128 ms chunk; a longer minimum dropped it unheard.
             if self.hooks.hears_user:
                 # The front heard the words itself: no transcript and no routing.
-                if self.silence_s >= VAD_EARLY_S and spoken_s >= 0.1:
-                    self.hooks.on_utterance_end(time.perf_counter() - self.silence_s)
+                if is_early:
+                    self.hooks.on_utterance_end(end_time)
                 else:
                     pass
-            elif (
-                needs_local_asr
-                and self.silence_s >= VAD_EARLY_S
-                and not self.pending
-                and spoken_s >= 0.1
-            ):
+            elif needs_local_asr and is_early and not self.pending:
                 # Note (Jiaxin Deng): from here a capture or a new prefill would delay the router and step 0.
                 self.pause_screen()
                 self.utterance_final = asyncio.Event()
@@ -460,33 +721,35 @@ class Speech:
                 self.pending = asyncio.create_task(
                     self.handle_utterance(
                         self.pending_audio,
-                        time.perf_counter() - self.silence_s,
+                        end_time,
                         self.utterance_final,
                         self.carried_bytes,
                         question_id=self.speech_question_id,
                     )
                 )
-            if self.silence_s >= VAD_SILENCE_S:
-                self.last_speech_end = time.perf_counter() - self.silence_s
+            else:
+                pass
+            if is_final:
+                self.last_speech_end = end_time
+                self.toggle_recording = False
+                self.toggle_speech_started = False
+                self.toggle_recorded_bytes = 0
+                self.toggle_voiced_bytes = 0
                 self.speech = []
                 self.preroll.clear()
                 if self.pending:
                     self.utterance_final.set()
                     if self.pending.done():
                         self.pending = None
+                    else:
+                        pass
+                else:
+                    pass
                 self.hooks.on_speech_end()
                 self.release()
                 await self.broadcast({"type": "speech_stopped"})
+            else:
+                pass
             self.notify_speech_change()
-
-        if self.front:
-            await self.front_send(
-                {
-                    "type": "input_audio_buffer.append",
-                    "audio": base64.b64encode(pcm).decode(),
-                    "sglang": {"seq": self.front_seq},
-                }
-            )
-            self.front_seq += 1
-            # A frame's t_ms is on the front session's timeline: only the audio it was sent counts.
-            self.mic_ms += seconds * 1000
+        else:
+            pass
